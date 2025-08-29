@@ -556,7 +556,7 @@ function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<Login />} />
+            <Route path="/login" element={<LoginRoute />} />
             <Route path="/" element={
               <ProtectedRoute>
                 <Dashboard />
@@ -568,6 +568,21 @@ function App() {
       </AuthProvider>
     </div>
   );
+}
+
+// Login route component that redirects if already logged in
+function LoginRoute() {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="text-xl">Chargement...</div>
+      </div>
+    );
+  }
+  
+  return user ? <Navigate to="/" /> : <Login />;
 }
 
 export default App;
