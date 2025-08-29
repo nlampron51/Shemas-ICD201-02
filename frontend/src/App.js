@@ -39,7 +39,10 @@ function AuthProvider({ children }) {
 
   const login = async (username, password) => {
     try {
+      console.log('Attempting login with:', { username });
       const response = await axios.post(`${API}/auth/login`, { username, password });
+      console.log('Login response:', response.data);
+      
       const { access_token, user: userData } = response.data;
       
       localStorage.setItem('token', access_token);
@@ -48,6 +51,7 @@ function AuthProvider({ children }) {
       
       return { success: true };
     } catch (error) {
+      console.error('Login error:', error.response?.data || error.message);
       return { success: false, error: error.response?.data?.detail || 'Erreur de connexion' };
     }
   };
